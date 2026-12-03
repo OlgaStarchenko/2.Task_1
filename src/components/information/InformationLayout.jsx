@@ -1,6 +1,11 @@
-import { useAppStore } from "../../my-redux/useAppStore";
 import styles from "./informationLayout.module.css";
 import PropTypes from "prop-types";
+import {
+	selectCurrentPlayer,
+	selectIsDraw,
+	selectWinner,
+} from "../../selectors";
+import { useSelector } from "react-redux";
 
 export function InformationLayout() {
 	InformationLayout.propsTypes = {
@@ -9,14 +14,14 @@ export function InformationLayout() {
 		winner: PropTypes.string.isRequired,
 	};
 
-	const state = useAppStore();
-	const { isDraw, winner, currentPlayer } = state;
+	const isDraw = useSelector(selectIsDraw);
+	const winner = useSelector(selectWinner);
+	const currentPlayer = useSelector(selectCurrentPlayer);
 
 	return (
 		<>
 			<div className={styles.information__title}>
 				<p>
-					{" "}
 					<span className={styles.blue__text}>TIC</span>{" "}
 					<span className={styles.red__text}>TAC</span>{" "}
 					<span className={styles.black__text}>TOE</span>{" "}
