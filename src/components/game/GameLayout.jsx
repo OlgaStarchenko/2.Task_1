@@ -2,7 +2,7 @@ import styles from "./gameLayout.module.css";
 import { InformationContainer } from "../information/InformationContainer";
 import { FieldContainer } from "../field/FieldContainer";
 import PropTypes from "prop-types";
-import { Store } from "../../store";
+import { useDispatch } from "react-redux";
 
 export function GameLayout() {
 	GameLayout.propTypes = {
@@ -19,6 +19,8 @@ export function GameLayout() {
 		winLine: PropTypes.arrayOf(PropTypes.number).isRequired,
 		setWinLine: PropTypes.func.isRequired,
 	};
+
+	const dispatch = useDispatch();
 	return (
 		<>
 			<div className={styles.container__table}>
@@ -31,7 +33,7 @@ export function GameLayout() {
 						<button
 							className={styles.button__start_again}
 							onClick={() =>
-								Store.dispatch({
+								dispatch({
 									type: "RESTART_GAME",
 								})
 							}
