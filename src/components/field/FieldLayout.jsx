@@ -1,6 +1,12 @@
-import { useAppStore } from "../../my-redux/useAppStore";
+import { useSelector } from "react-redux";
 import styles from "./fieldLayout.module.css";
 import PropTypes from "prop-types";
+import {
+	selectWinLine,
+	selectField,
+	selectWinner,
+	selectIsDraw,
+} from "../../selectors";
 
 export function FieldLayout({ makeMove }) {
 	FieldLayout.propTypes = {
@@ -11,7 +17,10 @@ export function FieldLayout({ makeMove }) {
 		isDraw: PropTypes.bool.isRequired,
 	};
 
-	const { winLine, winner, field, isDraw } = useAppStore();
+	const isDraw = useSelector(selectIsDraw);
+	const winner = useSelector(selectWinner);
+	const field = useSelector(selectField);
+	const winLine = useSelector(selectWinLine);
 
 	function getClassName(index) {
 		let className = styles.button;
