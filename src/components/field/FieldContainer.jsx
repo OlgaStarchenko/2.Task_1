@@ -1,11 +1,13 @@
-import { useAppStore } from "../../my-redux/useAppStore";
-import { Store } from "../../store";
+import {
+	selectCurrentPlayer,
+	selectField,
+	selectIsGameEnded,
+} from "../../selectors";
 import { FieldLayout } from "./FieldLayout";
 import PropTypes from "prop-types";
+import { useDispatch, useSelector } from "react-redux";
 
 export function FieldContainer() {
-	const state = useAppStore();
-
 	FieldContainer.propTypes = {
 		field: PropTypes.arrayOf(PropTypes.string).isRequired,
 		setField: PropTypes.func.isRequired,
@@ -21,6 +23,8 @@ export function FieldContainer() {
 		isDraw: PropTypes.bool.isRequired,
 	};
 
+	const dispatch = useDispatch();
+
 	const WIN_COMBINATIONS = [
 		[0, 1, 2],
 		[3, 4, 5],
@@ -32,7 +36,9 @@ export function FieldContainer() {
 		[2, 4, 6],
 	];
 
-	const { field, isGameEnded, currentPlayer } = state;
+	const field = useSelector(selectField);
+	const isGameEnded = useSelector(selectIsGameEnded);
+	const currentPlayer = useSelector(selectCurrentPlayer);
 
 	function makeMove(index) {
 		if (field[index] !== "" || isGameEnded) return;
@@ -40,24 +46,24 @@ export function FieldContainer() {
 		const newField = [...field];
 		newField[index] = currentPlayer;
 
-		Store.dispatch({
+		dispatch({
 			type: "SET_FIELD",
 			payload: newField,
 		});
 
 		const winner = checkWinner(newField);
 		if (winner) {
-			Store.dispatch({
+			dispatch({
 				type: "SET_WINNER",
 				payload: winner,
 			});
 
-			Store.dispatch({
+			dispatch({
 				type: "SET_IS_GAME_ENDED",
 				payload: true,
 			});
 
-			Store.dispatch({
+			dispatch({
 				type: "SET_IS_DRAW",
 				payload: false,
 			});
@@ -67,7 +73,7 @@ export function FieldContainer() {
 
 		const isDraw = newField.every((item) => item !== "");
 		if (isDraw) {
-			Store.dispatch({
+			dispatch({
 				type: "SET_IS_DRAW",
 				payload: true,
 			});
@@ -75,7 +81,7 @@ export function FieldContainer() {
 			return;
 		}
 
-		Store.dispatch({
+		dispatch({
 			type: "SET_CURRENT_PLAYER",
 			payload: currentPlayer === "X" ? "O" : "X",
 		});
@@ -86,7 +92,7 @@ export function FieldContainer() {
 			const [a, b, c] = combination;
 
 			if (field[a] && field[a] === field[b] && field[a] === field[c]) {
-				Store.dispatch({
+				dispatch({
 					type: "SET_WIN_LINE",
 					payload: combination,
 				});
