@@ -8,33 +8,33 @@ import {
 	selectWinner,
 } from "../../selectors";
 
-import styles from "./informationLayout.module.css";
-
 class InformationLayoutComponent extends Component {
 	render() {
 		const { isDraw, winner, currentPlayer } = this.props;
 
 		return (
 			<>
-				<div className={styles.information__title}>
+				<div className="flex justify-center mt-[20px] font-['Indie_Flower',cursive] font-bold text-[30px] text-black">
 					<p>
-						<span className={styles.blue__text}>TIC</span>{" "}
-						<span className={styles.red__text}>TAC</span>{" "}
-						<span className={styles.black__text}>TOE</span>{" "}
+						<span className="text-[#363698]">TIC</span>{" "}
+						<span className="text-[#ce2424]">TAC</span>{" "}
+						<span className="text-black">TOE</span>
 					</p>
 				</div>
 
-				<div className={styles.information__message}>
+				<div className="flex justify-center mt-[10px] font-['Indie_Flower',cursive] font-normal text-[45px]">
 					{isDraw && (
-						<label className={styles.green__text}>Draw</label>
+						<label className="text-[#7b7b7e] text-[45px]">
+							Draw
+						</label>
 					)}
 
 					{winner && (
 						<label
 							className={
 								winner === "O"
-									? styles.red__text
-									: styles.blue__text
+									? "text-[#ce2424] text-[45px]"
+									: "text-[#363698] text-[45px]"
 							}
 						>
 							{`Win player ${winner}!`}
@@ -42,7 +42,7 @@ class InformationLayoutComponent extends Component {
 					)}
 
 					{!winner && !isDraw && (
-						<label className={styles.black__text}>
+						<label className="text-black text-[45px]">
 							{`Walks player ${currentPlayer}...`}
 						</label>
 					)}
