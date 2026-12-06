@@ -1,12 +1,11 @@
 @tailwind base;
-@tailwind component;
+@tailwind components;
 @tailwind utilities;
 
 /* обнуляем все настройки по умолчанию */
 * {
 	padding: 0;
 	margin: 0;
-	border: 0;
 }
 /* меняет подсчет ширины блока для удобства */
 *,

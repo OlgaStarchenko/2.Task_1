@@ -1,43 +1,40 @@
 import { Component } from "react";
 import PropTypes from "prop-types";
-import styles from "./fieldLayout.module.css";
 
 export class FieldLayout extends Component {
 	getClassName(index) {
-		const { winLine, winner } = this.props;
+		const { winLine, winner, isDraw } = this.props;
 
-		let className = styles.button;
+		let className =
+			"box-border w-[130px] h-[130px] bg-transparent text-[100px] font-normal font-['Indie_Flower',cursive]";
 
-		if (index === 1 || index === 7) {
-			className = `${styles.button} ${styles.border__left__right}`;
+		// Вертикальные внутренние границы
+		if ([1, 4, 7].includes(index)) {
+			className += " border-l-4 border-r-4 border-black";
 		}
 
-		if (index === 3 || index === 5) {
-			className = `${styles.button} ${styles.border__top__bottom}`;
+		// Горизонтальные внутренние границы
+		if ([3, 4, 5].includes(index)) {
+			className += " border-t-4 border-b-4 border-black";
 		}
 
-		if (index === 4) {
-			className = `${styles.button} ${styles.border__all}`;
+		if (winLine.includes(index)) {
+			className += winner === "O" ? " text-[#ce2424]" : " text-[#363698]";
+		} else if (isDraw) {
+			className += " text-[#7b7b7e]";
 		}
 
-		return winLine.includes(index)
-			? `${className} ${winner === "O" ? styles.red__text : styles.blue__text}`
-			: className;
+		return className;
 	}
-
 	render() {
-		const { field, makeMove, isDraw } = this.props;
+		const { field, makeMove } = this.props;
 
 		return (
-			<div className={styles.field__container}>
+			<div className="grid grid-cols-3 place-items-center mb-[15px]">
 				{field.map((player, index) => (
 					<button
 						key={index}
-						className={
-							isDraw
-								? `${this.getClassName(index)} ${styles.green__text}`
-								: this.getClassName(index)
-						}
+						className={this.getClassName(index)}
 						onClick={() => makeMove(index)}
 					>
 						{player}
@@ -54,4 +51,5 @@ FieldLayout.propTypes = {
 	winLine: PropTypes.arrayOf(PropTypes.number).isRequired,
 	winner: PropTypes.string,
 	isDraw: PropTypes.bool.isRequired,
+	makeMove: PropTypes.func.isRequired,
 };
